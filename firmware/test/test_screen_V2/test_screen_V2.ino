@@ -54,14 +54,14 @@ void loop() {
   }
 
   if (blinking) {
-    unsigned long t = now - blinkStart;  // temps écoulé depuis le début
+    unsigned long t = now - blinkStart;  // temps écoulé depuis le début du clignement
     if (t >= BLINK_DURATION) {
       blinking = false;                  // clignement terminé
       nextBlink = now + random(2000, 5000);  // prochain dans 2 à 5 secondes
     } else {
-      float p = (float)t / BLINK_DURATION;   // progression de 0 à 1
-      float openness = fabs(1.0 - 2.0 * p);  // 1 → 0 → 1 : ferme puis rouvre
-      h = max(6, (int)(EYE_H * openness));   // jamais moins de 6 px
+      float p = (float)t / BLINK_DURATION;   // progression de 0 à 1 (genre 0.27)
+      float openness = fabs(1.0 - 2.0 * p);  // 1 → 0 → 1 : ferme puis rouvre (fabs donne l'absolu donc de -1 à 1 donne de 1 à 0 à 1)
+      h = max(6, (int)(EYE_H * openness));   // jamais moins de 6 px, donne la hauteur proportionnelle
     }
   }
 
